@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mal2ga. | Boutique de Moda & Estilo Femenino</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#FDF8F5',
+                            sand: '#F7EFEA',
+                            cream: '#FBF6F2',
+                            border: '#EFE4DC',
+                            peach: '#E8A084',
+                            salmon: '#D97E6A',
+                            terracotta: '#C46352',
+                            hover: '#A84E40',
+                            espresso: '#2D211E',
+                            taupe: '#6E5C57',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF8F5;
+            color: #2D211E;
+            overflow-x: hidden;
+        }
+
+        .logo-gradient {
+            background: linear-gradient(135deg, #E8A084 0%, #D97E6A 50%, #C46352 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #E8A084 0%, #D97E6A 50%, #C46352 100%);
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #D97E6A 0%, #C46352 60%, #A84E40 100%);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(253, 248, 245, 0.84), rgba(247, 239, 234, 0.92)),
+                              url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F7EFEA; }
+        ::-webkit-scrollbar-thumb { background: #D97E6A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C46352; }
+
+        .warm-shadow { box-shadow: 0 20px 45px -15px rgba(196, 99, 82, 0.16); }
+        .terracotta-glow:hover { box-shadow: 0 12px 28px -6px rgba(196, 99, 82, 0.38); }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-peach/40 selection:text-brand-espresso">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Mal2ga. -->
+                <a href="#inicio" class="flex items-center gap-2">
+                    <span class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-none logo-gradient">
+                        Mal2ga<span class="text-brand-terracotta">.</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-brand-taupe hover:text-brand-terracotta transition-colors">Inicio</a>
+                    <a href="#coleccion" class="text-sm font-medium text-brand-taupe hover:text-brand-terracotta transition-colors">Colección</a>
+                    <a href="#nosotras" class="text-sm font-medium text-brand-taupe hover:text-brand-terracotta transition-colors">Nosotras</a>
+                    <a href="#contacto" class="text-sm font-medium text-brand-taupe hover:text-brand-terracotta transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Acciones -->
+                <div class="flex items-center gap-2">
+                    <button id="open-auth-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-brand-sand border border-brand-border text-brand-espresso text-xs font-semibold transition-all">
+                        <i class="fa-regular fa-user text-brand-terracotta"></i>
+                        <span id="auth-btn-label" class="max-w-[110px] truncate">Iniciar sesión</span>
+                    </button>
+
+                    <button id="open-admin-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-brand-sand border border-brand-border text-brand-taupe hover:text-brand-espresso text-xs font-semibold transition-all">
+                        <i id="admin-btn-icon" class="fa-solid fa-lock text-brand-salmon"></i>
+                        <span>Administrar stock</span>
+                    </button>
+
+                    <button id="open-cart-btn" type="button" class="relative flex items-center gap-2 bg-brand-sand hover:bg-brand-border/80 border border-brand-border text-brand-espresso px-4 py-2.5 rounded-xl transition-all active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-brand-terracotta"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Bolsa</span>
+                        <span id="cart-count" class="flex items-center justify-center min-w-[22px] h-[22px] px-1 text-xs font-bold btn-gradient text-white rounded-full shadow-sm">0</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-brand-sand border border-brand-border text-brand-espresso hover:text-brand-terracotta">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-b border-brand-border">
+            <div class="px-4 py-4 space-y-2 flex flex-col">
+                <a href="#inicio" class="mobile-link px-4 py-3 rounded-xl text-brand-espresso hover:bg-brand-sand hover:text-brand-terracotta font-medium">Inicio</a>
+                <a href="#coleccion" class="mobile-link px-4 py-3 rounded-xl text-brand-espresso hover:bg-brand-sand hover:text-brand-terracotta font-medium">Colección</a>
+                <a href="#nosotras" class="mobile-link px-4 py-3 rounded-xl text-brand-espresso hover:bg-brand-sand hover:text-brand-terracotta font-medium">Nosotras</a>
+                <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl text-brand-espresso hover:bg-brand-sand hover:text-brand-terracotta font-medium">Contacto</a>
+                <button id="mobile-auth-btn" type="button" class="px-4 py-3 rounded-xl text-left text-brand-espresso bg-brand-bg border border-brand-border font-semibold flex items-center gap-2">
+                    <i class="fa-regular fa-user text-brand-terracotta"></i> <span id="mobile-auth-label">Iniciar sesión</span>
+                </button>
+                <button id="mobile-admin-btn" type="button" class="px-4 py-3 rounded-xl text-left text-brand-terracotta bg-brand-sand font-semibold flex items-center gap-2">
+                    <i id="mobile-admin-icon" class="fa-solid fa-lock"></i> Administrar stock
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="inicio" class="hero-bg relative min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-brand-border text-brand-terracotta text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-sm">
+                <i class="fa-solid fa-sparkles text-brand-salmon"></i>
+                Nueva Colección • Inventario en Vivo (Local)
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.04] text-brand-espresso mb-6">
+                Elegancia en <br>
+                <span class="logo-gradient italic">Cada Detalle.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-brand-taupe font-normal leading-relaxed mb-10">
+                Prendas atemporales, bolsos con carácter y accesorios pensados para realzar tu estilo cotidiano con frescura, suavidad y distinción.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#coleccion" class="w-full sm:w-auto px-8 py-4 rounded-xl btn-gradient text-white font-bold text-sm sm:text-base uppercase tracking-wider shadow-lg terracotta-glow transition-all hover:scale-105 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i> Explorar Colección
+                </a>
+                <a href="https://wa.me/584127956592?text=¡Hola%20Mal2ga.!%20Quisiera%20asesoría%20para%20un%20pedido." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-brand-sand border border-brand-border text-brand-espresso font-bold text-sm sm:text-base uppercase tracking-wider shadow-sm transition-all hover:scale-105 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-green-600 text-xl"></i> Pedir por WhatsApp
+                </a>
+            </div>
+
+            <div class="mt-16 grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-brand-border/80">
+                <div>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-brand-terracotta">Curado</p>
+                    <p class="text-xs sm:text-sm text-brand-taupe">Diseño Exclusivo</p>
+                </div>
+                <div>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-brand-salmon">Envíos</p>
+                    <p class="text-xs sm:text-sm text-brand-taupe">A Todo el País</p>
+                </div>
+                <div>
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-brand-espresso">Stock</p>
+                    <p class="text-xs sm:text-sm text-brand-taupe">Control por Talla</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO INTERACTIVO ==================== -->
+    <section id="coleccion" class="py-24 bg-brand-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-brand-salmon font-bold text-xs uppercase tracking-[0.25em]">Boutique Online</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-brand-espresso mt-2">
+                    Nuestra <span class="logo-gradient italic">Colección</span>
+                </h2>
+                <p class="text-brand-taupe mt-3 text-sm sm:text-base">
+                    Elige tu talla, revisa la disponibilidad en tiempo real y confirma tu pedido por WhatsApp.
+                </p>
+            </div>
+
+            <!-- Filtros -->
+            <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal">
+                <button type="button" data-category="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all btn-gradient text-white shadow-md">Todo</button>
+                <button type="button" data-category="ropa" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-brand-taupe border border-brand-border hover:border-brand-salmon hover:text-brand-espresso">Ropa</button>
+                <button type="button" data-category="bolsos" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-brand-taupe border border-brand-border hover:border-brand-salmon hover:text-brand-espresso">Bolsos</button>
+                <button type="button" data-category="accesorios" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-brand-taupe border border-brand-border hover:border-brand-salmon hover:text-brand-espresso">Accesorios</button>
+                <button type="button" data-category="calzado" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-brand-taupe border border-brand-border hover:border-brand-salmon hover:text-brand-espresso">Calzado</button>
+            </div>
+
+            <!-- Cuadrícula -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ==================== NUESTRA ESENCIA ==================== -->
+    <section id="nosotras" class="py-24 bg-brand-sand border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="rounded-3xl overflow-hidden border border-brand-border bg-white p-2 warm-shadow">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.src='https://placehold.co/800x600/F7EFEA/C46352?text=Mal2ga.+Boutique'"
+                             alt="Moda femenina y estilo en Mal2ga."
+                             class="w-full h-[380px] sm:h-[480px] object-cover rounded-2xl hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute -bottom-6 -right-2 sm:right-6 bg-white border border-brand-border p-5 rounded-2xl shadow-xl max-w-[240px]">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-10 h-10 rounded-full bg-brand-sand text-brand-terracotta flex items-center justify-center">
+                                <i class="fa-solid fa-heart"></i>
+                            </span>
+                            <p class="font-display font-bold text-brand-espresso text-lg">Hecho con Estilo</p>
+                        </div>
+                        <p class="text-xs text-brand-taupe">Cada pieza es elegida pensando en la comodidad, la feminidad y las tendencias actuales.</p>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <span class="text-brand-terracotta font-bold text-xs uppercase tracking-[0.25em]">Nuestra Esencia</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-brand-espresso mt-2 mb-6">
+                        Moda que habla <span class="logo-gradient italic">de ti.</span>
+                    </h2>
+                    <p class="text-brand-taupe leading-relaxed mb-6">
+                        En <strong class="text-brand-espresso">Mal2ga.</strong> creemos que vestirse cada día es una forma de expresión. Cuidamos cada textura, caída y paleta de color —inspirada en tonos tierra, terracota y crema— para que combines tus looks sin esfuerzo.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border flex items-start gap-3 shadow-sm">
+                            <i class="fa-solid fa-gem text-brand-terracotta text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-espresso text-sm">Selección Curada</h4>
+                                <p class="text-xs text-brand-taupe mt-1">Piezas en tendencia y atemporales.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border flex items-start gap-3 shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-salmon text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-espresso text-sm">Asesoría Cercana</h4>
+                                <p class="text-xs text-brand-taupe mt-1">Te ayudamos a elegir tu talla ideal.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border flex items-start gap-3 shadow-sm">
+                            <i class="fa-solid fa-box-open text-brand-terracotta text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-espresso text-sm">Empaque Especial</h4>
+                                <p class="text-xs text-brand-taupe mt-1">Listo para regalarte o regalar.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border flex items-start gap-3 shadow-sm">
+                            <i class="fa-solid fa-truck-fast text-brand-salmon text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-espresso text-sm">Envíos Seguros</h4>
+                                <p class="text-xs text-brand-taupe mt-1">Delivery local y envíos nacionales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contacto" class="bg-brand-espresso text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/10">
+                <div>
+                    <div class="mb-4">
+                        <span class="font-display text-4xl font-extrabold tracking-tight logo-gradient">Mal2ga<span class="text-brand-peach">.</span></span>
+                    </div>
+                    <p class="text-gray-300/80 text-sm leading-relaxed mb-5">
+                        Boutique de moda y artículos femeninos. Diseños pensados para destacar tu elegancia natural.
+                    </p>
+                    <button id="footer-admin-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-brand-peach text-xs font-semibold transition-colors">
+                        <i id="footer-admin-icon" class="fa-solid fa-lock"></i> Administrar stock
+                    </button>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-peach"></i> Showroom
+                    </h4>
+                    <p class="text-gray-300/80 text-sm leading-relaxed">
+                        Av. Principal, C.C. Boutique<br>
+                        Nivel Planta Baja, Local 14<br>
+                        Porlamar, Nueva Esparta
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-brand-peach"></i> Horarios
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-300/80">
+                        <li class="flex justify-between"><span>Lunes a Sábado:</span> <span class="text-white">10:00 AM – 7:00 PM</span></li>
+                        <li class="flex justify-between"><span>Domingos:</span> <span class="text-white">12:00 PM – 6:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-brand-peach"></i> Contacto
+                    </h4>
+                    <ul class="space-y-3 text-sm text-gray-300/80">
+                        <li class="flex items-center gap-2.5"><i class="fa-brands fa-whatsapp text-green-400"></i> 0412-7956592</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-brand-peach"></i> hola@mal2ga.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>© 2026 Mal2ga. Todos los derechos reservados.</p>
+                <p>Inventario y usuarios en localStorage</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CARRITO LATERAL (DRAWER) ==================== -->
+    <div id="cart-overlay" class="fixed inset-0 bg-brand-espresso/50 backdrop-blur-sm z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-brand-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-brand-border flex items-center justify-between bg-brand-cream">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-brand-terracotta text-xl"></i>
+                <h3 class="font-display text-2xl font-bold text-brand-espresso">Tu Bolsa</h3>
+            </div>
+            <button id="close-cart-btn" type="button" aria-label="Cerrar bolsa" class="p-2 rounded-xl hover:bg-brand-sand text-brand-taupe hover:text-brand-espresso">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4 bg-brand-bg"></div>
+
+        <div class="p-5 border-t border-brand-border bg-brand-cream space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-brand-taupe">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="text-brand-espresso font-medium">$0.00</span>
+                </div>
+                <div class="flex justify-between text-brand-taupe">
+                    <span>Envío / Delivery</span>
+                    <span class="text-green-600 font-medium">A coordinar</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-brand-espresso pt-2 border-t border-brand-border">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-brand-terracotta">$0.00</span>
+                </div>
+            </div>
+
+            <button id="whatsapp-order-btn" type="button" class="w-full py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-md">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Confirmar y Enviar por WhatsApp
+            </button>
+            <p class="text-[11px] text-brand-taupe text-center">Al confirmar se descuenta el stock en localStorage y se registra en pedidos de prueba.</p>
+        </div>
+    </aside>
+
+    <!-- ==================== MODAL LOGIN / REGISTRO / CUENTA ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-espresso/60 backdrop-blur-sm">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-brand-cream border-b border-brand-border flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-brand-espresso">Cuenta Mal2ga.</h3>
+                    <p id="auth-subtitle" class="text-xs text-brand-taupe">Inicia sesión para gestionar tu acceso.</p>
+                </div>
+                <button id="close-auth-btn" type="button" aria-label="Cerrar cuenta" class="p-2 rounded-xl hover:bg-brand-sand text-brand-taupe hover:text-brand-espresso">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 bg-brand-bg space-y-5">
+                <!-- Vista cuando hay sesión activa -->
+                <div id="auth-logged-panel" class="hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-white border border-brand-border space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <p id="session-name" class="font-display font-bold text-lg text-brand-espresso"></p>
+                            <span id="session-role-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase"></span>
+                        </div>
+                        <p id="session-email" class="text-xs text-brand-taupe"></p>
+                    </div>
+
+                    <div id="session-admin-actions" class="hidden">
+                        <button id="auth-open-admin-btn" type="button" class="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-boxes-stacked"></i> Abrir Panel de Stock
+                        </button>
+                    </div>
+
+                    <button id="logout-btn" type="button" class="w-full py-3 rounded-xl bg-white hover:bg-red-50 border border-brand-border hover:border-red-200 text-red-700 font-semibold text-sm">
+                        Cerrar sesión
+                    </button>
+                </div>
+
+                <!-- Vista de Login / Registro -->
+                <div id="auth-forms-panel" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-brand-sand border border-brand-border">
+                        <button id="auth-tab-login" type="button" class="py-2 rounded-lg text-xs font-bold bg-white text-brand-terracotta shadow-sm">Iniciar sesión</button>
+                        <button id="auth-tab-register" type="button" class="py-2 rounded-lg text-xs font-semibold text-brand-taupe">Registrarse</button>
+                    </div>
+
+                    <form id="login-form" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-espresso mb-1">Correo electrónico</label>
+                            <input id="login-email" type="email" required placeholder="admin@mal2ga.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-espresso focus:outline-none focus:border-brand-terracotta">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-espresso mb-1">Contraseña</label>
+                            <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-espresso focus:outline-none focus:border-brand-terracotta">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm">Entrar</button>
+                    </form>
+
+                    <form id="register-form" class="hidden space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-espresso mb-1">Nombre</label>
+                            <input id="register-name" type="text" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-espresso focus:outline-none focus:border-brand-terracotta">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-espresso mb-1">Correo electrónico</label>
+                            <input id="register-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-espresso focus:outline-none focus:border-brand-terracotta">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-espresso mb-1">Contraseña</label>
+                            <input id="register-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-border text-sm text-brand-espresso focus:outline-none focus:border-brand-terracotta">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm">Crear cuenta (Cliente)</button>
+                    </form>
+
+                    <div class="p-3.5 rounded-2xl bg-white border border-brand-border space-y-2 text-xs">
+                        <p class="font-bold text-brand-espresso">Cuentas de prueba:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="fill-admin-demo" type="button" class="px-3 py-1.5 rounded-lg bg-brand-sand hover:bg-brand-border/70 text-brand-terracotta font-semibold">
+                                Admin demo
+                            </button>
+                            <button id="fill-user-demo" type="button" class="px-3 py-1.5 rounded-lg bg-brand-sand hover:bg-brand-border/70 text-brand-taupe font-semibold">
+                                Cliente demo
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-brand-taupe">Admin: <span class="font-mono">admin@mal2ga.com</span> / <span class="font-mono">Admin123!</span></p>
+                        <p class="text-[11px] text-brand-taupe">Cliente: <span class="font-mono">cliente@mal2ga.com</span> / <span class="font-mono">Cliente123!</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ADMINISTRAR STOCK ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-espresso/60 backdrop-blur-sm">
+        <div class="bg-white border border-brand-border rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-brand-cream border-b border-brand-border flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-brand-espresso">Administrar Stock (Solo Admin)</h3>
+                    <p class="text-xs text-brand-taupe">Edita existencias, revisa pedidos, administra usuarios o exporta el JSON.</p>
+                </div>
+                <button id="close-admin-btn" type="button" aria-label="Cerrar modal" class="p-2 rounded-xl hover:bg-brand-sand text-brand-taupe hover:text-brand-espresso">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="px-6 pt-3 bg-brand-bg border-b border-brand-border flex flex-wrap gap-2">
+                <button id="tab-inventory" type="button" class="px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-brand-terracotta border-t border-x border-brand-border">Inventario</button>
+                <button id="tab-orders" type="button" class="px-4 py-2 rounded-t-xl text-xs font-semibold text-brand-taupe hover:text-brand-espresso">Pedidos de prueba (<span id="orders-badge">0</span>)</button>
+                <button id="tab-users" type="button" class="px-4 py-2 rounded-t-xl text-xs font-semibold text-brand-taupe hover:text-brand-espresso">Usuarios (<span id="users-badge">0</span>)</button>
+                <button id="tab-json" type="button" class="px-4 py-2 rounded-t-xl text-xs font-semibold text-brand-taupe hover:text-brand-espresso">Exportar / JSON</button>
+            </div>
+
+            <!-- Contenido -->
+            <div class="flex-1 overflow-y-auto p-6 bg-brand-bg">
+                <div id="admin-inventory-panel" class="space-y-3"></div>
+                <div id="admin-orders-panel" class="hidden space-y-3"></div>
+                <div id="admin-users-panel" class="hidden space-y-4"></div>
+
+                <div id="admin-json-panel" class="hidden space-y-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="copy-json-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-espresso text-white text-xs font-semibold hover:opacity-90">Copiar JSON</button>
+                        <button id="download-json-btn" type="button" class="px-4 py-2 rounded-xl btn-gradient text-white text-xs font-semibold">Descargar .json</button>
+                    </div>
+                    <textarea id="json-preview" rows="12" readonly class="w-full p-4 rounded-2xl bg-white border border-brand-border text-xs font-mono text-brand-espresso"></textarea>
+                </div>
+            </div>
+
+            <!-- Pie del Modal -->
+            <div class="px-6 py-4 bg-brand-cream border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button id="restore-stock-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-brand-sand border border-brand-border text-brand-espresso text-xs font-semibold">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar stock inicial
+                    </button>
+                    <button id="reset-all-btn" type="button" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Resetear localStorage
+                    </button>
+                </div>
+                <button id="done-admin-btn" type="button" class="px-5 py-2.5 rounded-xl btn-gradient text-white text-xs font-bold">Listo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-brand-espresso text-white text-sm font-semibold shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i class="fa-solid fa-circle-check text-brand-peach"></i>
+        <span id="toast-message">Listo</span>
+    </div>
+
+    <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/584127956592?text=¡Hola%20Mal2ga.!%20Tengo%20una%20consulta%20sobre%20sus%20prendas." target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-600 hover:bg-green-500 text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-110 active:scale-95">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "584127956592";
+        const STORAGE_KEYS = {
+            STOCK: "mal2ga_stock_v1",
+            ORDERS: "mal2ga_orders_v1",
+            USERS: "mal2ga_users_v1",
+            SESSION: "mal2ga_session_v1"
+        };
+
+        const DEFAULT_USERS = [
+            {
+                id: "usr-admin-1",
+                name: "Administradora Mal2ga",
+                email: "admin@mal2ga.com",
+                password: "Admin123!",
+                role: "admin"
+            },
+            {
+                id: "usr-client-1",
+                name: "Cliente Demo",
+                email: "cliente@mal2ga.com",
+                password: "Cliente123!",
+                role: "user"
+            }
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Vestido Midi Terracota",
+                category: "ropa",
+                price: 38.00,
+                description: "Vestido midi en lino suave con caída fluida y tirantes ajustables.",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80",
+                badge: "Nuevo",
+                sizes: ["XS", "S", "M", "L"],
+                initialStock: { XS: 2, S: 4, M: 3, L: 1 }
+            },
+            {
+                id: 2,
+                name: "Blusa Satinada Crema",
+                category: "ropa",
+                price: 24.50,
+                description: "Blusa de acabado satinado ligero con escote delicado y mangas holgadas.",
+                image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80",
+                badge: "Favorita",
+                sizes: ["S", "M", "L"],
+                initialStock: { S: 5, M: 2, L: 0 }
+            },
+            {
+                id: 3,
+                name: "Set Lino Arena",
+                category: "ropa",
+                price: 45.00,
+                description: "Conjunto de dos piezas compuesto por top estructurado y pantalón palazzo.",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80",
+                badge: "Tendencia",
+                sizes: ["XS", "S", "M", "L"],
+                initialStock: { XS: 1, S: 3, M: 3, L: 2 }
+            },
+            {
+                id: 4,
+                name: "Bolso Tote Minimal",
+                category: "bolsos",
+                price: 42.00,
+                description: "Bolso estructurado en cuero vegano tono camel con cierre magnético.",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+                badge: "Más vendido",
+                sizes: null,
+                initialStock: { "Única": 4 }
+            },
+            {
+                id: 5,
+                name: "Cartera Crossbody Durazno",
+                category: "bolsos",
+                price: 29.00,
+                description: "Diseño compacto y femenino con correa dorada desmontable.",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80",
+                badge: null,
+                sizes: null,
+                initialStock: { "Única": 2 }
+            },
+            {
+                id: 6,
+                name: "Aros Dorados Escultura",
+                category: "accesorios",
+                price: 14.00,
+                description: "Aretes bañados en oro de 18k con diseño orgánico ultraliviano.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80",
+                badge: "Nuevo",
+                sizes: null,
+                initialStock: { "Única": 6 }
+            },
+            {
+                id: 7,
+                name: "Gafas de Sol Aura",
+                category: "accesorios",
+                price: 22.00,
+                description: "Montura clásica en tono carey cálido con filtro UV400.",
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+                badge: null,
+                sizes: null,
+                initialStock: { "Única": 3 }
+            },
+            {
+                id: 8,
+                name: "Sandalias Tacón Bloque",
+                category: "calzado",
+                price: 36.00,
+                description: "Sandalias minimalistas en tono nude con tacón cuadrado de 6 cm.",
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+                badge: "Esencial",
+                sizes: ["36", "37", "38", "39", "40"],
+                initialStock: { "36": 2, "37": 3, "38": 2, "39": 1, "40": 0 }
+            },
+            {
+                id: 9,
+                name: "Mules Planos Crema",
+                category: "calzado",
+                price: 28.00,
+                description: "Zapatos destalonados de punta almendrada con plantilla acolchada.",
+                image: "https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=600&q=80",
+                badge: null,
+                sizes: ["36", "37", "38", "39"],
+                initialStock: { "36": 1, "37": 2, "38": 4, "39": 2 }
+            }
+        ];
+
+        function buildInitialStock() {
+            const map = {};
+            PRODUCTS.forEach(p => {
+                map[p.id] = { ...p.initialStock };
+            });
+            return map;
+        }
+
+        function loadStock() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.STOCK);
+                if (!raw) {
+                    const initial = buildInitialStock();
+                    saveStock(initial);
+                    return initial;
+                }
+                const parsed = JSON.parse(raw);
+                const initial = buildInitialStock();
+                PRODUCTS.forEach(p => {
+                    parsed[p.id] = { ...(initial[p.id] || {}), ...(parsed[p.id] || {}) };
+                });
+                return parsed;
+            } catch (err) {
+                console.error("Error leyendo stock de localStorage:", err);
+                return buildInitialStock();
+            }
+        }
+
+        function saveStock(stockObj) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.STOCK, JSON.stringify(stockObj));
+            } catch (err) {
+                console.error("Error guardando stock:", err);
+            }
+        }
+
+        function loadOrders() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                console.error("Error leyendo pedidos:", err);
+                return [];
+            }
+        }
+
+        function saveOrders(ordersList) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(ordersList));
+            } catch (err) {
+                console.error("Error guardando pedidos:", err);
+            }
+        }
+
+        function loadUsers() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.USERS);
+                if (!raw) {
+                    saveUsers(DEFAULT_USERS);
+                    return [...DEFAULT_USERS];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_USERS];
+            } catch (err) {
+                return [...DEFAULT_USERS];
+            }
+        }
+
+        function saveUsers(usersList) {
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(usersList));
+        }
+
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                const found = usersData.find(u => u.id === parsed?.id);
+                return found ? { id: found.id, name: found.name, email: found.email, role: found.role } : null;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function saveSession(sessionObj) {
+            if (sessionObj) {
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionObj));
+            } else {
+                localStorage.removeItem(STORAGE_KEYS.SESSION);
+            }
+        }
+
+        let stockData = loadStock();
+        let ordersData = loadOrders();
+        let usersData = loadUsers();
+        let currentSession = loadSession();
+        let cart = [];
+        let activeCategory = 'all';
+        let selectedSizes = {};
+
+        PRODUCTS.forEach(p => {
+            if (p.sizes && p.sizes.length > 0) {
+                selectedSizes[p.id] = p.sizes[0];
+            }
+        });
+
+        const isAdmin = () => currentSession?.role === 'admin';
+        const getSizeList = (product) => product.sizes ? product.sizes : ["Única"];
+        const getStock = (productId, size) => Math.max(0, Number(stockData[productId]?.[size] ?? 0));
+        const getTotalStock = (product) => getSizeList(product).reduce((acc, s) => acc + getStock(product.id, s), 0);
+
+        // DOM
+        const catalogGrid = document.getElementById('catalog-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const openCartBtn = document.getElementById('open-cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const whatsappOrderBtn = document.getElementById('whatsapp-order-btn');
+        const toastEl = document.getElementById('toast');
+        const toastMessageEl = document.getElementById('toast-message');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Auth DOM
+        const authModal = document.getElementById('auth-modal');
+        const openAuthBtn = document.getElementById('open-auth-btn');
+        const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+        const closeAuthBtn = document.getElementById('close-auth-btn');
+        const authBtnLabel = document.getElementById('auth-btn-label');
+        const mobileAuthLabel = document.getElementById('mobile-auth-label');
+        const authSubtitle = document.getElementById('auth-subtitle');
+        const authLoggedPanel = document.getElementById('auth-logged-panel');
+        const authFormsPanel = document.getElementById('auth-forms-panel');
+        const sessionNameEl = document.getElementById('session-name');
+        const sessionEmailEl = document.getElementById('session-email');
+        const sessionRoleBadgeEl = document.getElementById('session-role-badge');
+        const sessionAdminActionsEl = document.getElementById('session-admin-actions');
+        const authOpenAdminBtn = document.getElementById('auth-open-admin-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const authTabLogin = document.getElementById('auth-tab-login');
+        const authTabRegister = document.getElementById('auth-tab-register');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const fillAdminDemoBtn = document.getElementById('fill-admin-demo');
+        const fillUserDemoBtn = document.getElementById('fill-user-demo');
+
+        // Modal Admin DOM
+        const adminModal = document.getElementById('admin-modal');
+        const openAdminBtn = document.getElementById('open-admin-btn');
+        const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+        const footerAdminBtn = document.getElementById('footer-admin-btn');
+        const adminBtnIcon = document.getElementById('admin-btn-icon');
+        const mobileAdminIcon = document.getElementById('mobile-admin-icon');
+        const footerAdminIcon = document.getElementById('footer-admin-icon');
+        const closeAdminBtn = document.getElementById('close-admin-btn');
+        const doneAdminBtn = document.getElementById('done-admin-btn');
+        const tabInventory = document.getElementById('tab-inventory');
+        const tabOrders = document.getElementById('tab-orders');
+        const tabUsers = document.getElementById('tab-users');
+        const tabJson = document.getElementById('tab-json');
+        const adminInventoryPanel = document.getElementById('admin-inventory-panel');
+        const adminOrdersPanel = document.getElementById('admin-orders-panel');
+        const adminUsersPanel = document.getElementById('admin-users-panel');
+        const adminJsonPanel = document.getElementById('admin-json-panel');
+        const ordersBadge = document.getElementById('orders-badge');
+        const usersBadge = document.getElementById('users-badge');
+        const jsonPreview = document.getElementById('json-preview');
+        const restoreStockBtn = document.getElementById('restore-stock-btn');
+        const resetAllBtn = document.getElementById('reset-all-btn');
+        const copyJsonBtn = document.getElementById('copy-json-btn');
+        const downloadJsonBtn = document.getElementById('download-json-btn');
+
+        const formatMoney = (amount) => `$${amount.toFixed(2)}`;
+
+        function showToast(message) {
+            toastMessageEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toastEl.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2400);
+        }
+
+        function syncAuthUI() {
+            if (currentSession) {
+                const shortName = currentSession.name.split(' ')[0];
+                authBtnLabel.textContent = isAdmin() ? `${shortName} (Admin)` : shortName;
+                mobileAuthLabel.textContent = `${currentSession.name} (${isAdmin() ? 'Admin' : 'Cliente'})`;
+            } else {
+                authBtnLabel.textContent = 'Iniciar sesión';
+                mobileAuthLabel.textContent = 'Iniciar sesión';
+            }
+
+            const iconClass = isAdmin() ? 'fa-solid fa-boxes-stacked text-brand-salmon' : 'fa-solid fa-lock text-brand-salmon';
+            adminBtnIcon.className = iconClass;
+            mobileAdminIcon.className = isAdmin() ? 'fa-solid fa-boxes-stacked' : 'fa-solid fa-lock';
+            footerAdminIcon.className = isAdmin() ? 'fa-solid fa-boxes-stacked' : 'fa-solid fa-lock';
+
+            if (currentSession) {
+                authLoggedPanel.classList.remove('hidden');
+                authFormsPanel.classList.add('hidden');
+                authSubtitle.textContent = 'Sesión activa en este navegador.';
+                sessionNameEl.textContent = currentSession.name;
+                sessionEmailEl.textContent = currentSession.email;
+                sessionRoleBadgeEl.textContent = isAdmin() ? 'Administrador' : 'Cliente';
+                sessionRoleBadgeEl.className = isAdmin()
+                    ? 'px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-brand-sand text-brand-terracotta border border-brand-border'
+                    : 'px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-gray-100 text-brand-taupe border border-brand-border';
+                sessionAdminActionsEl.classList.toggle('hidden', !isAdmin());
+            } else {
+                authLoggedPanel.classList.add('hidden');
+                authFormsPanel.classList.remove('hidden');
+                authSubtitle.textContent = 'Solo los administradores pueden gestionar el stock.';
+            }
+        }
+
+        function openAuthModal(mode = 'login') {
+            setAuthMode(mode);
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAuthModal() {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function setAuthMode(mode) {
+            const isLogin = mode === 'login';
+            loginForm.classList.toggle('hidden', !isLogin);
+            registerForm.classList.toggle('hidden', isLogin);
+            authTabLogin.className = isLogin
+                ? 'py-2 rounded-lg text-xs font-bold bg-white text-brand-terracotta shadow-sm'
+                : 'py-2 rounded-lg text-xs font-semibold text-brand-taupe';
+            authTabRegister.className = !isLogin
+                ? 'py-2 rounded-lg text-xs font-bold bg-white text-brand-terracotta shadow-sm'
+                : 'py-2 rounded-lg text-xs font-semibold text-brand-taupe';
+        }
+
+        openAuthBtn.addEventListener('click', () => openAuthModal('login'));
+        mobileAuthBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            openAuthModal('login');
+        });
+        closeAuthBtn.addEventListener('click', closeAuthModal);
+        authTabLogin.addEventListener('click', () => setAuthMode('login'));
+        authTabRegister.addEventListener('click', () => setAuthMode('register'));
+
+        fillAdminDemoBtn.addEventListener('click', () => {
+            setAuthMode('login');
+            document.getElementById('login-email').value = 'admin@mal2ga.com';
+            document.getElementById('login-password').value = 'Admin123!';
+        });
+
+        fillUserDemoBtn.addEventListener('click', () => {
+            setAuthMode('login');
+            document.getElementById('login-email').value = 'cliente@mal2ga.com';
+            document.getElementById('login-password').value = 'Cliente123!';
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const user = usersData.find(u => u.email.toLowerCase() === email && u.password === password);
+            if (!user) {
+                showToast('Correo o contraseña incorrectos');
+                return;
+            }
+            currentSession = { id: user.id, name: user.name, email: user.email, role: user.role };
+            saveSession(currentSession);
+            syncAuthUI();
+            closeAuthModal();
+            showToast(`Bienvenida, ${user.name}`);
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value.trim();
+            const email = document.getElementById('register-email').value.trim().toLowerCase();
+            const password = document.getElementById('register-password').value;
+
+            if (usersData.some(u => u.email.toLowerCase() === email)) {
+                showToast('Ese correo ya está registrado');
+                return;
+            }
+            const newUser = {
+                id: `usr-${Date.now()}`,
+                name,
+                email,
+                password,
+                role: 'user'
+            };
+            usersData.push(newUser);
+            saveUsers(usersData);
+            currentSession = { id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role };
+            saveSession(currentSession);
+            registerForm.reset();
+            syncAuthUI();
+            closeAuthModal();
+            showToast('Cuenta creada como Cliente');
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            currentSession = null;
+            saveSession(null);
+            closeAdminModal();
+            syncAuthUI();
+            showToast('Sesión cerrada');
+        });
+
+        authOpenAdminBtn.addEventListener('click', () => {
+            closeAuthModal();
+            openAdminModal();
+        });
+
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderCatalog(activeCategory);
+        }
+
+        function renderCatalog(category = 'all') {
+            activeCategory = category;
+            const filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+
+            catalogGrid.innerHTML = filtered.map(product => {
+                const sizes = getSizeList(product);
+                const chosenSize = product.sizes ? (selectedSizes[product.id] || sizes[0]) : "Única";
+                const chosenStock = getStock(product.id, chosenSize);
+                const totalStock = getTotalStock(product);
+                const isSoldOut = totalStock <= 0;
+
+                const stockBadgeHtml = isSoldOut
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">Agotado</span>`
+                    : chosenStock <= 0
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Talla agotada</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-sand text-brand-terracotta border border-brand-border">${chosenStock} disp. (${chosenSize})</span>`;
+
+                const sizeSelectorHtml = product.sizes ? `
+                    <div class="mb-4">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-brand-taupe mb-2">Talla:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${product.sizes.map(size => {
+                                const sStock = getStock(product.id, size);
+                                const isSelected = chosenSize === size;
+                                const classes = isSelected
+                                    ? 'border-brand-terracotta bg-brand-terracotta text-white font-bold'
+                                    : sStock === 0
+                                        ? 'border-brand-border bg-gray-100 text-gray-400 line-through'
+                                        : 'border-brand-border bg-brand-bg text-brand-taupe hover:border-brand-salmon font-medium';
+                                return `<button type="button" onclick="selectSize(${product.id}, '${size}')" class="px-2.5 py-1 rounded-lg text-xs border ${classes} transition-all">${size}</button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : `<div class="mb-4"><span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-brand-salmon bg-brand-sand px-2.5 py-1 rounded-lg">Talla única</span></div>`;
+
+                const buttonDisabled = chosenStock <= 0;
+
+                return `
+                <article class="group bg-white rounded-2xl border border-brand-border overflow-hidden flex flex-col hover:border-brand-salmon transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-xl ${isSoldOut ? 'opacity-85' : ''}">
+                    <div class="relative h-64 overflow-hidden bg-brand-sand">
+                        <img src="${product.image}"
+                             onerror="this.src='https://placehold.co/600x500/F7EFEA/C46352?text=Mal2ga.'"
+                             alt="${product.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider btn-gradient text-white shadow-md">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+                        <div class="absolute top-3 right-3">${stockBadgeHtml}</div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-display text-xl font-bold text-brand-espresso leading-snug">${product.name}</h3>
+                            <span class="text-brand-terracotta font-bold text-lg whitespace-nowrap">${formatMoney(product.price)}</span>
+                        </div>
+                        <p class="text-brand-taupe text-sm leading-relaxed flex-1 mb-4">${product.description}</p>
+                        ${sizeSelectorHtml}
+                        <button type="button" ${buttonDisabled ? 'disabled' : ''} onclick="addToCart(${product.id})"
+                                class="w-full py-3 rounded-xl font-semibold text-sm border transition-all flex items-center justify-center gap-2 ${
+                                    buttonDisabled
+                                        ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
+                                        : 'bg-brand-sand hover:bg-brand-terracotta text-brand-espresso hover:text-white border-brand-border hover:border-brand-terracotta active:scale-95'
+                                }">
+                            <i class="fa-solid ${buttonDisabled ? 'fa-ban' : 'fa-bag-shopping'}"></i>
+                            ${buttonDisabled ? 'Agotado en esta talla' : 'Agregar al carrito'}
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Filtros
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'btn-gradient', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-brand-taupe', 'border', 'border-brand-border');
+                });
+                btn.classList.add('active', 'btn-gradient', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-white', 'text-brand-taupe', 'border', 'border-brand-border');
+                renderCatalog(btn.dataset.category);
+            });
+        });
+
+        // Carrito con validación de stock
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const size = product.sizes ? (selectedSizes[productId] || product.sizes[0]) : 'Única';
+            const available = getStock(productId, size);
+            const cartKey = `${productId}-${size}`;
+            const existing = cart.find(item => item.cartKey === cartKey);
+            const currentQty = existing ? existing.qty : 0;
+
+            if (available <= 0 || currentQty + 1 > available) {
+                showToast(`Stock máximo alcanzado (${available} disp. en ${size})`);
+                return;
+            }
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, cartKey, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${size}) añadido`);
+        }
+
+        function updateQuantity(cartKey, delta) {
+            const item = cart.find(i => i.cartKey === cartKey);
+            if (!item) return;
+
+            const available = getStock(item.id, item.size);
+            const nextQty = item.qty + delta;
+
+            if (delta > 0 && nextQty > available) {
+                showToast(`Solo quedan ${available} unidades en talla ${item.size}`);
+                return;
+            }
+
+            if (nextQty <= 0) {
+                cart = cart.filter(i => i.cartKey !== cartKey);
+            } else {
+                item.qty = nextQty;
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(cartKey) {
+            cart = cart.filter(i => i.cartKey !== cartKey);
+            updateCartUI();
+        }
+
+        function sanitizeCartAgainstStock() {
+            let changed = false;
+            cart = cart.filter(item => {
+                const available = getStock(item.id, item.size);
+                if (available <= 0) {
+                    changed = true;
+                    return false;
+                }
+                if (item.qty > available) {
+                    item.qty = available;
+                    changed = true;
+                }
+                return true;
+            });
+            if (changed) {
+                showToast("Bolsa ajustada al stock disponible");
+            }
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountEl.textContent = totalItems;
+            cartSubtotalEl.textContent = formatMoney(subtotal);
+            cartTotalEl.textContent = formatMoney(subtotal);
+            whatsappOrderBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-brand-taupe">
+                        <i class="fa-solid fa-bag-shopping text-5xl mb-4 text-brand-peach/60"></i>
+                        <p class="font-semibold text-brand-espresso">Tu bolsa está vacía</p>
+                        <p class="text-sm mt-1">Explora la colección y agrega tus favoritos.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map(item => {
+                const available = getStock(item.id, item.size);
+                return `
+                <div class="flex gap-3 p-3 rounded-xl bg-white border border-brand-border shadow-sm">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-lg object-cover">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-bold text-brand-espresso truncate">${item.name}</h4>
+                            <button type="button" onclick="removeFromCart('${item.cartKey}')" class="text-brand-taupe hover:text-brand-terracotta text-xs" title="Eliminar">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-brand-taupe mt-0.5">Talla: <span class="font-semibold text-brand-espresso">${item.size}</span> • Stock: ${available}</p>
+                        <p class="text-brand-salmon text-xs font-semibold mt-0.5">${formatMoney(item.price)} c/u</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center gap-2 bg-brand-sand rounded-lg border border-brand-border px-1.5 py-0.5">
+                                <button type="button" onclick="updateQuantity('${item.cartKey}', -1)" class="w-6 h-6 flex items-center justify-center text-brand-espresso hover:text-brand-terracotta">-</button>
+                                <span class="text-xs font-bold text-brand-espresso min-w-[16px] text-center">${item.qty}</span>
+                                <button type="button" ${item.qty >= available ? 'disabled' : ''} onclick="updateQuantity('${item.cartKey}', 1)" class="w-6 h-6 flex items-center justify-center text-brand-espresso hover:text-brand-terracotta disabled:opacity-30">+</button>
+                            </div>
+                            <span class="text-sm font-bold text-brand-espresso">${formatMoney(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartOverlay.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        openCartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        whatsappOrderBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+
+            for (const item of cart) {
+                const available = getStock(item.id, item.size);
+                if (item.qty > available) {
+                    showToast(`Sin stock suficiente para ${item.name} (${item.size})`);
+                    sanitizeCartAgainstStock();
+                    updateCartUI();
+                    return;
+                }
+            }
+
+            cart.forEach(item => {
+                const current = getStock(item.id, item.size);
+                stockData[item.id][item.size] = Math.max(0, current - item.qty);
+            });
+            saveStock(stockData);
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const order = {
+                id: `M2G-${Date.now().toString().slice(-6)}`,
+                date: new Date().toLocaleString('es-VE'),
+                customer: currentSession?.email || 'Invitado',
+                items: cart.map(i => ({ id: i.id, name: i.name, size: i.size, qty: i.qty, price: i.price })),
+                total
+            };
+            ordersData = [order, ...ordersData];
+            saveOrders(ordersData);
+
+            let message = `✨ *¡Hola Mal2ga.!* Pedido *${order.id}*:\n\n`;
+            order.items.forEach(item => {
+                message += `• ${item.qty}x *${item.name}* (Talla: ${item.size}) — ${formatMoney(item.price * item.qty)}\n`;
+            });
+            message += `\n*Total estimado:* ${formatMoney(total)}\nQuedo atenta para confirmar envío y pago.`;
+
+            cart = [];
+            updateCartUI();
+            renderCatalog(activeCategory);
+            updateBadges();
+            closeCart();
+            showToast(`Pedido ${order.id} registrado y stock actualizado`);
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // ==================== MODAL ADMINISTRAR STOCK (SOLO ADMIN) ====================
+        function setAdminTab(tab) {
+            adminInventoryPanel.classList.toggle('hidden', tab !== 'inventory');
+            adminOrdersPanel.classList.toggle('hidden', tab !== 'orders');
+            adminUsersPanel.classList.toggle('hidden', tab !== 'users');
+            adminJsonPanel.classList.toggle('hidden', tab !== 'json');
+
+            [tabInventory, tabOrders, tabUsers, tabJson].forEach(el => {
+                el.className = "px-4 py-2 rounded-t-xl text-xs font-semibold text-brand-taupe hover:text-brand-espresso";
+            });
+            const activeMap = {
+                inventory: tabInventory,
+                orders: tabOrders,
+                users: tabUsers,
+                json: tabJson
+            };
+            activeMap[tab].className = "px-4 py-2 rounded-t-xl text-xs font-bold bg-white text-brand-terracotta border-t border-x border-brand-border";
+
+            if (tab === 'inventory') renderAdminInventory();
+            if (tab === 'orders') renderAdminOrders();
+            if (tab === 'users') renderAdminUsers();
+            if (tab === 'json') renderAdminJson();
+        }
+
+        function renderAdminInventory() {
+            adminInventoryPanel.innerHTML = PRODUCTS.map(p => {
+                const sizes = getSizeList(p);
+                return `
+                <div class="p-4 rounded-2xl bg-white border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="font-display font-bold text-brand-espresso text-base">${p.name}</p>
+                        <p class="text-xs text-brand-taupe uppercase tracking-wider">${p.category} • ${formatMoney(p.price)}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${sizes.map(size => {
+                            const val = getStock(p.id, size);
+                            return `
+                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-sand border border-brand-border text-xs">
+                                <span class="font-semibold text-brand-espresso">${size}:</span>
+                                <input type="number" min="0" value="${val}"
+                                       onchange="updateAdminStock(${p.id}, '${size}', this.value)"
+                                       class="w-14 px-1.5 py-0.5 rounded bg-white border border-brand-border text-center font-bold text-brand-terracotta">
+                            </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function updateAdminStock(productId, size, rawValue) {
+            if (!isAdmin()) return;
+            const parsed = Math.max(0, parseInt(rawValue, 10) || 0);
+            if (!stockData[productId]) stockData[productId] = {};
+            stockData[productId][size] = parsed;
+            saveStock(stockData);
+            sanitizeCartAgainstStock();
+            updateCartUI();
+            renderCatalog(activeCategory);
+            showToast(`Stock actualizado (${size}: ${parsed})`);
+        }
+
+        function updateBadges() {
+            ordersBadge.textContent = ordersData.length;
+            usersBadge.textContent = usersData.length;
+        }
+
+        function renderAdminOrders() {
+            if (ordersData.length === 0) {
+                adminOrdersPanel.innerHTML = `<p class="text-sm text-brand-taupe text-center py-8">Aún no hay pedidos de prueba registrados.</p>`;
+                return;
+            }
+            adminOrdersPanel.innerHTML = ordersData.map(o => `
+                <div class="p-4 rounded-2xl bg-white border border-brand-border space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-brand-espresso text-sm">${o.id}</span>
+                        <span class="text-xs text-brand-taupe">${o.date} • ${o.customer || 'Invitado'}</span>
+                    </div>
+                    <ul class="text-xs text-brand-taupe space-y-1">
+                        ${o.items.map(i => `<li>• ${i.qty}x ${i.name} (${i.size}) — ${formatMoney(i.price * i.qty)}</li>`).join('')}
+                    </ul>
+                    <p class="text-sm font-bold text-brand-terracotta text-right">Total: ${formatMoney(o.total)}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminUsers() {
+            const adminCount = usersData.filter(u => u.role === 'admin').length;
+            adminUsersPanel.innerHTML = `
+                <form id="admin-create-user-form" class="p-4 rounded-2xl bg-white border border-brand-border grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <input id="new-user-name" type="text" required placeholder="Nombre" class="px-3 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs">
+                    <input id="new-user-email" type="email" required placeholder="correo@mal2ga.com" class="px-3 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs">
+                    <input id="new-user-pass" type="password" required minlength="6" placeholder="Contraseña" class="px-3 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs">
+                    <div class="flex gap-2">
+                        <select id="new-user-role" class="flex-1 px-2 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs font-semibold">
+                            <option value="user">Cliente</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <button type="submit" class="px-3.5 py-2 rounded-xl btn-gradient text-white text-xs font-bold">Crear</button>
+                    </div>
+                </form>
+
+                <div class="space-y-2.5">
+                    ${usersData.map(u => {
+                        const isLastAdmin = u.role === 'admin' && adminCount <= 1;
+                        return `
+                        <div class="p-4 rounded-2xl bg-white border border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-brand-espresso text-sm">${u.name}</p>
+                                <p class="text-xs text-brand-taupe">${u.email}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <select onchange="changeUserRole('${u.id}', this.value)" ${isLastAdmin ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl bg-brand-sand border border-brand-border text-xs font-semibold disabled:opacity-50">
+                                    <option value="user" ${u.role === 'user' ? 'selected' : ''}>Cliente</option>
+                                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                                </select>
+                                <button type="button" ${isLastAdmin ? 'disabled' : ''} onclick="deleteUser('${u.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold disabled:opacity-40" title="Eliminar usuario">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('admin-create-user-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('new-user-name').value.trim();
+                const email = document.getElementById('new-user-email').value.trim().toLowerCase();
+                const password = document.getElementById('new-user-pass').value;
+                const role = document.getElementById('new-user-role').value;
+
+                if (usersData.some(u => u.email.toLowerCase() === email)) {
+                    showToast('Ya existe un usuario con ese correo');
+                    return;
+                }
+                usersData.push({ id: `usr-${Date.now()}`, name, email, password, role });
+                saveUsers(usersData);
+                updateBadges();
+                renderAdminUsers();
+                showToast('Usuario creado');
+            });
+        }
+
+        function changeUserRole(userId, nextRole) {
+            if (!isAdmin()) return;
+            const target = usersData.find(u => u.id === userId);
+            if (!target) return;
+            const adminCount = usersData.filter(u => u.role === 'admin').length;
+            if (target.role === 'admin' && nextRole !== 'admin' && adminCount <= 1) {
+                showToast('Debe quedar al menos un administrador');
+                renderAdminUsers();
+                return;
+            }
+            target.role = nextRole;
+            saveUsers(usersData);
+            if (currentSession?.id === userId) {
+                currentSession.role = nextRole;
+                saveSession(currentSession);
+                syncAuthUI();
+                if (nextRole !== 'admin') {
+                    closeAdminModal();
+                    showToast('Tu cuenta ya no es administradora');
+                    return;
+                }
+            }
+            renderAdminUsers();
+            showToast('Rol actualizado');
+        }
+
+        function deleteUser(userId) {
+            if (!isAdmin()) return;
+            const target = usersData.find(u => u.id === userId);
+            if (!target) return;
+            const adminCount = usersData.filter(u => u.role === 'admin').length;
+            if (target.role === 'admin' && adminCount <= 1) {
+                showToast('No puedes eliminar al último administrador');
+                return;
+            }
+            usersData = usersData.filter(u => u.id !== userId);
+            saveUsers(usersData);
+            if (currentSession?.id === userId) {
+                currentSession = null;
+                saveSession(null);
+                closeAdminModal();
+                syncAuthUI();
+            }
+            updateBadges();
+            renderAdminUsers();
+            showToast('Usuario eliminado');
+        }
+
+        function renderAdminJson() {
+            jsonPreview.value = JSON.stringify({
+                stock: stockData,
+                orders: ordersData,
+                users: usersData.map(({ password, ...safe }) => safe)
+            }, null, 2);
+        }
+
+        function openAdminModal() {
+            if (!currentSession) {
+                showToast('Inicia sesión como administrador para gestionar el stock');
+                openAuthModal('login');
+                return;
+            }
+            if (!isAdmin()) {
+                showToast('Acceso restringido: solo usuarios administradores');
+                return;
+            }
+            updateBadges();
+            setAdminTab('inventory');
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminModal() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        openAdminBtn.addEventListener('click', openAdminModal);
+        mobileAdminBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            openAdminModal();
+        });
+        footerAdminBtn.addEventListener('click', openAdminModal);
+        closeAdminBtn.addEventListener('click', closeAdminModal);
+        doneAdminBtn.addEventListener('click', closeAdminModal);
+        tabInventory.addEventListener('click', () => setAdminTab('inventory'));
+        tabOrders.addEventListener('click', () => setAdminTab('orders'));
+        tabUsers.addEventListener('click', () => setAdminTab('users'));
+        tabJson.addEventListener('click', () => setAdminTab('json'));
+
+        restoreStockBtn.addEventListener('click', () => {
+            if (!isAdmin()) return;
+            stockData = buildInitialStock();
+            saveStock(stockData);
+            sanitizeCartAgainstStock();
+            updateCartUI();
+            renderCatalog(activeCategory);
+            renderAdminInventory();
+            showToast("Stock inicial restaurado");
+        });
+
+        resetAllBtn.addEventListener('click', () => {
+            if (!isAdmin()) return;
+            localStorage.removeItem(STORAGE_KEYS.STOCK);
+            localStorage.removeItem(STORAGE_KEYS.ORDERS);
+            localStorage.removeItem(STORAGE_KEYS.USERS);
+            localStorage.removeItem(STORAGE_KEYS.SESSION);
+            stockData = buildInitialStock();
+            saveStock(stockData);
+            ordersData = [];
+            usersData = [...DEFAULT_USERS];
+            saveUsers(usersData);
+            currentSession = null;
+            cart = [];
+            closeAdminModal();
+            syncAuthUI();
+            updateBadges();
+            updateCartUI();
+            renderCatalog(activeCategory);
+            showToast("localStorage reseteado");
+        });
+
+        copyJsonBtn.addEventListener('click', () => {
+            jsonPreview.select();
+            document.execCommand('copy');
+            showToast("JSON copiado al portapapeles");
+        });
+
+        downloadJsonBtn.addEventListener('click', () => {
+            const blob = new Blob([jsonPreview.value], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mal2ga-inventario.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Menú móvil
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Reveal on scroll
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Init
+        syncAuthUI();
+        updateBadges();
+        renderCatalog('all');
+        updateCartUI();
+    </script>
+</body>
+</html>
